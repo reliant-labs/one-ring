@@ -2,7 +2,7 @@
 
 **One workflow to rule the development lifecycle.**
 
-One Ring is a unified agentic development pipeline that orchestrates the full software development lifecycle -- from planning through implementation to code review -- as a single, configurable workflow. It runs on [Reliant](https://reliantlabs.io).
+One Ring is a unified agentic development pipeline that orchestrates the full software development lifecycle -- from planning through implementation to code review -- as a single, configurable workflow. It runs on [Reliant](https://reliantlabs.io), although we provide the raw markdown files to be used with any standard AI coding tool.
 
 ```
 reliant run one-ring
@@ -56,12 +56,12 @@ flowchart TD
 
 Planning runs in a forked sub-workflow. The main thread only sees the final plan summary -- all intermediate research and critique conversations are discarded to keep context clean.
 
-| Step | Description | Default |
-|------|-------------|---------|
-| Research | Codebase exploration and information gathering | off |
-| Plan | Strategic planning with spawned researchers | **on** |
-| Criticize | Identify risks, gaps, and overcomplications | off |
-| Revise | Revise the plan based on critique | off |
+| Step      | Description                                    | Default |
+| --------- | ---------------------------------------------- | ------- |
+| Research  | Codebase exploration and information gathering | off     |
+| Plan      | Strategic planning with spawned researchers    | **on**  |
+| Criticize | Identify risks, gaps, and overcomplications    | off     |
+| Revise    | Revise the plan based on critique              | off     |
 
 ### Phase 2: TDD (optional)
 
@@ -94,16 +94,16 @@ This retry-with-accumulated-learning approach builds on the same insight as the 
 
 One Ring uses 8 specialized agents, each with a defined role and access level:
 
-| Agent | Role | File Access | Key Behavior |
-|-------|------|-------------|--------------|
-| Researcher | Codebase exploration, web search, investigation | Read-only | Gathers context before planning |
-| Planner | Strategic planning, task decomposition | Read-only | Spawns researchers, produces actionable plans |
-| Simplifier | Structural complexity assessment | Read-only | Returns structured proceed/simplify_first verdict |
-| Refactor | Behavior-preserving code transformations | Read/Write | Restructures code without changing functionality |
-| Implementer (General) | Full implementation | Read/Write | Spawns sub-agents for parallel work |
-| Tester | Test creation and TDD | Read/Write | Writes test suites before implementation |
-| Code Reviewer | Multi-dimensional code review | Read-only | Orchestrates 5 parallel sub-reviewers |
-| UX Reviewer | Visual and interaction auditing | Read-only | Uses Chrome DevTools MCP to audit running apps |
+| Agent                 | Role                                            | File Access | Key Behavior                                      |
+| --------------------- | ----------------------------------------------- | ----------- | ------------------------------------------------- |
+| Researcher            | Codebase exploration, web search, investigation | Read-only   | Gathers context before planning                   |
+| Planner               | Strategic planning, task decomposition          | Read-only   | Spawns researchers, produces actionable plans     |
+| Simplifier            | Structural complexity assessment                | Read-only   | Returns structured proceed/simplify_first verdict |
+| Refactor              | Behavior-preserving code transformations        | Read/Write  | Restructures code without changing functionality  |
+| Implementer (General) | Full implementation                             | Read/Write  | Spawns sub-agents for parallel work               |
+| Tester                | Test creation and TDD                           | Read/Write  | Writes test suites before implementation          |
+| Code Reviewer         | Multi-dimensional code review                   | Read-only   | Orchestrates 5 parallel sub-reviewers             |
+| UX Reviewer           | Visual and interaction auditing                 | Read-only   | Uses Chrome DevTools MCP to audit running apps    |
 
 See the [agents/](agents/) directory for detailed documentation on each agent.
 
@@ -157,36 +157,36 @@ All pipeline steps are toggleable via the `steps` input:
 steps:
   default: [plan, simplify, implement, code_review]
   options:
-    - research      # Codebase exploration before planning
-    - plan          # Strategic planning (default: on)
-    - criticize     # Plan critique
-    - revise        # Plan revision based on critique
-    - simplify      # Simplify-first gate (default: on)
-    - tdd           # Write failing tests before implementation
-    - implement     # Core implementation (default: on)
-    - lint          # Run linter
-    - test          # Run tests
-    - build         # Run build
-    - start_app     # Start app for UX review
-    - code_review   # Multi-reviewer code review (default: on)
+    - research # Codebase exploration before planning
+    - plan # Strategic planning (default: on)
+    - criticize # Plan critique
+    - revise # Plan revision based on critique
+    - simplify # Simplify-first gate (default: on)
+    - tdd # Write failing tests before implementation
+    - implement # Core implementation (default: on)
+    - lint # Run linter
+    - test # Run tests
+    - build # Run build
+    - start_app # Start app for UX review
+    - code_review # Multi-reviewer code review (default: on)
 ```
 
 ### Key Inputs
 
-| Input | Type | Default | Description |
-|-------|------|---------|-------------|
-| `mode` | enum | `auto` | Execution mode: `manual`, `auto`, or `plan` |
-| `model` | model | flagship | Model used for all agents |
-| `agent_workflow` | enum | `agent` | `agent` or `auditing-agent` for per-turn oversight |
-| `steps` | enum (multi) | plan, simplify, implement, code_review | Pipeline steps to enable |
-| `yield` | boolean | `true` | Pause for user review after plan and implement |
-| `max_retries` | integer | `3` | Maximum implementation loop iterations (1-10) |
-| `max_simplify` | integer | `1` | Budget for simplify_first verdicts (0-5) |
-| `lint_command` | string | `npm run lint` | Lint command |
-| `test_command` | string | `npm test` | Test command |
-| `build_command` | string | `npm run build` | Build command |
-| `start_app_command` | string | `npm run dev` | Command to start the application |
-| `app_port` | integer | `5173` | Port the application runs on |
+| Input               | Type         | Default                                | Description                                        |
+| ------------------- | ------------ | -------------------------------------- | -------------------------------------------------- |
+| `mode`              | enum         | `auto`                                 | Execution mode: `manual`, `auto`, or `plan`        |
+| `model`             | model        | flagship                               | Model used for all agents                          |
+| `agent_workflow`    | enum         | `agent`                                | `agent` or `auditing-agent` for per-turn oversight |
+| `steps`             | enum (multi) | plan, simplify, implement, code_review | Pipeline steps to enable                           |
+| `yield`             | boolean      | `true`                                 | Pause for user review after plan and implement     |
+| `max_retries`       | integer      | `3`                                    | Maximum implementation loop iterations (1-10)      |
+| `max_simplify`      | integer      | `1`                                    | Budget for simplify_first verdicts (0-5)           |
+| `lint_command`      | string       | `npm run lint`                         | Lint command                                       |
+| `test_command`      | string       | `npm test`                             | Test command                                       |
+| `build_command`     | string       | `npm run build`                        | Build command                                      |
+| `start_app_command` | string       | `npm run dev`                          | Command to start the application                   |
+| `app_port`          | integer      | `5173`                                 | Port the application runs on                       |
 
 See [docs/customization.md](docs/customization.md) for detailed configuration guidance.
 
@@ -215,10 +215,10 @@ reliant run one-ring --lint-command "cargo clippy" --test-command "cargo test" -
 
 ## Related Workflows
 
-| Workflow | Focus | When to use |
-|----------|-------|-------------|
+| Workflow                                                     | Focus                                                | When to use                                                                                                        |
+| ------------------------------------------------------------ | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
 | [Get It Right](https://github.com/reliant-labs/get-it-right) | Try-fail-learn loop for complex brownfield codebases | When codebase understanding is the bottleneck and you need the agent to earn its knowledge through failed attempts |
-| **One Ring** (this repo) | Full development lifecycle pipeline | When you want planning, simplification, implementation, validation, and code review in a single orchestrated loop |
+| **One Ring** (this repo)                                     | Full development lifecycle pipeline                  | When you want planning, simplification, implementation, validation, and code review in a single orchestrated loop  |
 
 One Ring's implementation loop builds on Get It Right's core insight -- that LLMs need to fail before they can succeed in complex codebases -- but wraps it with the full development lifecycle: planning, TDD, structural simplification, parallel checks, and multi-reviewer code review.
 
